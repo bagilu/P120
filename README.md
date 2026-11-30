@@ -1,10 +1,24 @@
-# P120 檔案快遞 V1.3.0
+# P120 檔案快遞 V1.4.0
 
 免登入、一次兩部裝置的短效共享工具。發起者取得 QR Code 與六位數分享碼；第二部裝置加入後，任一方都可共筆、提出檔案傳送、接受或拒絕，以及下載檔案。對方接受後才上傳，第一筆非空白共筆或第一筆檔案提議會啟動 10 分鐘倒數。
 
 正式網址：<https://bagilu.github.io/P120/>
 
-## V1.3.0 重點
+## V1.4.0 重點
+
+- 採用繁體中文、英文、日文三語版，預設繁體中文；語言選擇透過 `?lang=` 與專案專用 localStorage 跨頁、重新整理及分享連結延續。
+- `index.html` 改為獨立說明型首頁，包含主視覺、痛點、專案說明、功能、操作步驟與使用技術；實際共享功能移至 `transfer.html`。
+- 新增專屬無文字 JPG 主視覺 `assets/images/hero.jpg`，三語共用並提供各語替代文字。主視覺為本次 P120 改版以生成式影像工具製作的專案資產，不含第三方商標或固定語言文字。
+- 首頁與功能頁均提供明確的進入、返回及語言切換路徑；QR Code、邀請連結與直接輸入 `code` 均保留所選語言。
+- 功能頁按鈕、提示、狀態、錯誤、倒數、檔案流程及頁尾均納入集中翻譯字典。
+
+## 已核准的 v3.9 決策
+
+- 多語系：採用繁體中文（`zh-Hant`）、英文（`en`）、日文（`ja`），預設繁體中文。
+- 說明型首頁：採用獨立 `index.html` 與專屬 JPG 主視覺；共享功能置於 `transfer.html`。
+- 保留既有正式入口 `<https://bagilu.github.io/P120/>`；舊式 `?code=123456` 進入首頁時會自動轉至功能頁並保留房碼與語言。
+
+## V1.3.0 延續功能
 
 - 首頁用語改為「發起共享／加入共享」。
 - 每次共享最多兩部裝置；第三部裝置會得到明確的額滿訊息。
@@ -21,7 +35,7 @@
 - 內容啟用後保留 10 分鐘；不適合敏感、機密或含個人資料的內容。
 - 瀏覽器不能像原生 AirDrop 一樣自動發現附近裝置；P120 以 QR Code／分享碼完成安全配對。
 
-## SBI-P-SDS v3.8 架構
+## SBI-P-SDS v3.9 架構
 
 - GitHub Pages 僅包含靜態 HTML／CSS／JavaScript；瀏覽器不直接操作資料表或 View。
 - 唯一公開業務入口是 `P120-transfer-api`；資料庫存取僅使用明確命名的 P120 RPC。
@@ -60,4 +74,4 @@ ZIP 只提供 `config-sample.js`。部署時另建 `config.js`，只填公開 Su
 bash scripts/check-p120-scope.sh
 ```
 
-另須以 anon、authenticated、service_role 驗證 allow／deny、兩裝置上限、重新整理恢復、接受／拒絕、到期與清理。詳見 `docs/SDS_v3.8_COMPLIANCE.md`。
+另須以 anon、authenticated、service_role 驗證 allow／deny、兩裝置上限、重新整理恢復、接受／拒絕、到期與清理。三語、首頁與跨頁流程詳見 `docs/SDS_v3.9_COMPLIANCE.md`；既有安全基線紀錄保留於 `docs/SDS_v3.8_COMPLIANCE.md`。

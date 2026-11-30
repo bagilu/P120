@@ -3,76 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="P120 檔案快遞：免登入，以 QR Code 或六位數分享碼共享文字、網址與檔案。">
+  <meta name="description" content="P120 File Courier：免登入，以 QR Code 或六位數分享碼，在兩部裝置間短效共享文字、網址與檔案。">
   <meta name="theme-color" content="#0b2a4a">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://tcubmdsbilab.github.io; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://tcubmdsbilab.github.io; style-src 'self'; img-src 'self' data:; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
   <title>P120 檔案快遞</title>
-  <link rel="stylesheet" href="css/styles.css?v=1.3.0">
-  <link rel="stylesheet" href="css/v1.3.css?v=1.3.0">
+  <link rel="stylesheet" href="css/styles.css?v=1.4.0">
+  <link rel="stylesheet" href="css/v1.4.css?v=1.4.0">
 </head>
-<body>
-  <header class="site-header"><div class="brand-bar"><span>慈濟大學經營管理學系</span><a href="https://tcubmdsbilab.github.io/P101/" target="_blank" rel="noopener noreferrer">好玩實驗室</a><span>作品</span></div></header>
-  <main class="page-shell">
-    <section class="product-heading" aria-labelledby="page-title">
-      <div class="product-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 15.5 24 6l16 9.5v17L24 42 8 32.5z"/><path d="m8 15.5 16 9.3 16-9.3M24 24.8V42"/><path class="fill" d="m18 14.5 6-3.4 6 3.4-6 3.5z"/></svg></div>
-      <div><p class="eyebrow">P120</p><h1 id="page-title">檔案快遞</h1><p>快速分享文字、網址與檔案，不需登入。</p></div>
-      <div class="expiry-chip"><strong>10</strong><span>分鐘短效分享</span></div>
-    </section>
-    <noscript><div class="global-alert error">此網站需要啟用 JavaScript 才能使用。</div></noscript>
-    <div id="config-alert" class="global-alert error" role="alert" hidden></div>
-    <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
-
-    <section id="expired-notice" class="expired-notice" role="alert" aria-labelledby="expired-title" hidden>
-      <div class="expired-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2M21 12a9 9 0 1 1-9-9 9 9 0 0 1 9 9Z"/></svg></div>
-      <div><span class="section-kicker">本次共享已結束</span><h2 id="expired-title">10 分鐘共享連線已結束</h2><p id="expired-message">為維持短效共享，原分享碼、共筆與檔案已失效，畫面內容也已清除。請重新發起共享，或加入新的分享碼。</p></div>
-      <button id="dismiss-expired-button" class="button secondary" type="button">我知道了</button>
-    </section>
-
-    <section id="landing-view" class="landing-grid" aria-label="開始或加入分享">
-      <article class="hero-card">
-        <span class="section-kicker">發起新的共享</span><h2>兩部裝置，像 AirDrop 一樣確認再傳</h2>
-        <p>建立後會產生 QR Code 與六位數分享碼；對方接受檔案後才開始傳送。第一筆內容送出後倒數 10 分鐘。</p>
-        <ul class="feature-list" aria-label="主要功能"><li><span>01</span>即時共筆，快速交換網址與文字</li><li><span>02</span>手機掃描 QR Code 直接加入</li><li><span>03</span>桌機輸入分享碼即可加入</li></ul>
-        <button id="start-button" class="button primary large" type="button"><span>發起共享</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-      </article>
-      <article class="join-card">
-        <div class="panel-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5h11v14H8M5 12h10m-3-3 3 3-3 3"/></svg></div>
-        <span class="section-kicker">已有分享碼</span><h2>加入共享</h2><p>輸入對方提供的六位數分享碼。</p>
-        <form id="join-form" class="join-form" novalidate><label for="room-code">六位數分享碼</label><input id="room-code" name="room-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="000 000" required><button id="join-button" class="button secondary full" type="submit">加入共享</button></form>
-        <p class="field-hint">掃描 QR Code 時會直接加入，不必再輸入。</p>
-      </article>
-    </section>
-
-    <section id="loading-view" class="loading-card" hidden><span class="spinner" aria-hidden="true"></span><strong id="loading-message">正在準備分享空間…</strong></section>
-
-    <section id="workspace-view" class="workspace" aria-label="共享空間" hidden>
-      <div class="workspace-bar"><div><span id="connection-dot" class="status-dot waiting" aria-hidden="true"></span><span id="room-status">等待另一部裝置加入…</span></div><div class="workspace-actions"><span id="room-countdown" class="countdown">等待第一筆內容</span><button id="leave-button" class="button ghost small" type="button">返回首頁</button></div></div>
-      <div class="workspace-grid">
-        <article class="panel invite-panel" aria-labelledby="invite-title">
-          <span class="section-kicker">邀請對方加入</span><h2 id="invite-title">掃描或輸入分享碼</h2><div id="qr-code" class="qr-code" aria-label="共享空間 QR Code"></div>
-          <div class="manual-entry"><span>在電腦前往</span><strong>bagilu.github.io/P120</strong><span>輸入分享碼</span><strong id="display-code" class="display-code"></strong></div>
-          <div id="peer-card" class="peer-card" role="status"><span class="radar" aria-hidden="true"></span><div><strong id="peer-title">等待另一部裝置</strong><small id="peer-detail">掃描 QR Code 或輸入分享碼</small></div></div>
-          <button id="copy-link-button" class="button secondary full" type="button">複製邀請連結</button>
-        </article>
-        <article class="panel note-panel" aria-labelledby="note-title">
-          <div class="panel-title-row"><div><span class="section-kicker">即時共筆</span><h2 id="note-title">共享文字與網址</h2></div><span id="note-sync-status" class="sync-status">已同步</span></div>
-          <label class="sr-only" for="shared-note">共享文字</label><textarea id="shared-note" maxlength="5000" placeholder="在這裡輸入文字或貼上網址，其他裝置會自動看到…"></textarea>
-          <div class="note-toolbar"><span id="note-count">0／5,000</span><div><button id="copy-note-button" class="button ghost small" type="button">複製全文</button><button id="open-link-button" class="button ghost small" type="button" hidden>開啟網址</button></div></div>
-          <p id="note-conflict" class="inline-alert" role="alert" hidden>另一部裝置已更新內容。為避免覆蓋，請先重新載入共筆。</p><button id="reload-note-button" class="button secondary full" type="button" hidden>重新載入共筆</button>
-        </article>
-        <article class="panel files-panel" aria-labelledby="files-title">
-          <div class="panel-title-row"><div><span class="section-kicker">共享檔案</span><h2 id="files-title">傳送與接收檔案</h2></div><div class="file-heading-actions"><span id="file-summary" class="sync-status">0 個檔案</span><button id="download-all-button" class="button secondary small" type="button" hidden>全部下載</button></div></div>
-          <div id="offer-card" class="offer-card" hidden><div><strong id="offer-title"></strong><p id="offer-detail"></p></div><div id="offer-actions" class="offer-actions"><button id="reject-offer-button" class="button ghost small" type="button">拒絕</button><button id="accept-offer-button" class="button primary small" type="button">接受</button></div></div>
-          <input id="file-input" type="file" multiple hidden><button id="file-picker" class="file-picker" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 32V12m0 0 8 8m-8-8-8 8M10 37h28"/></svg><strong>選取檔案</strong><span>最多 20 個；單檔 50 MB；合計 100 MB</span></button>
-          <div id="upload-selection" class="upload-selection" hidden><div id="selected-file-list" class="file-list"></div><div class="summary-line"><span id="selected-count"></span><span id="selected-size"></span></div><div class="meter" aria-hidden="true"><span id="upload-meter"></span></div><button id="upload-button" class="button primary full" type="button">請對方接收</button></div>
-          <div id="room-file-list" class="file-list room-files"></div><div id="files-empty" class="empty-state"><p>尚未分享檔案。</p></div>
-        </article>
+<body class="about-page">
+  <header class="site-header"><div class="brand-bar"><span data-i18n="brand.department">慈濟大學經營管理學系</span><a href="https://tcubmdsbilab.github.io/P101/" target="_blank" rel="noopener noreferrer" data-i18n="brand.lab">好玩實驗室</a><span data-i18n="brand.work">作品</span><nav class="top-actions" aria-label="Primary"><a href="index.html" data-lang-link data-i18n="nav.home">說明首頁</a><a class="top-cta" href="transfer.html" data-lang-link data-i18n="nav.use">開始使用</a></nav></div></header>
+  <main>
+    <section class="about-hero">
+      <div class="about-hero-copy">
+        <div class="language-switcher" role="group" data-i18n-aria="language.label" aria-label="語言"><button type="button" data-language="zh-Hant">繁體中文</button><button type="button" data-language="en">English</button><button type="button" data-language="ja">日本語</button></div>
+        <p class="eyebrow" data-i18n="home.heroKicker">P120 · FILE COURIER</p><h1 data-i18n="home.heroTitle">兩部裝置，一個簡單的共享空間</h1><p class="hero-lead" data-i18n="home.heroText">不用登入。用 QR Code 或六位數分享碼連接兩部裝置，即時交換文字、網址與檔案。</p>
+        <a class="button primary large" href="transfer.html" data-lang-link data-i18n="home.heroCta">開始使用 P120</a>
+        <div class="hero-facts"><span><strong>2</strong><span data-i18n="home.feature5Title">兩部裝置上限</span></span><span><strong>10</strong><span data-i18n="project.short">10 分鐘短效分享</span></span><span><strong>0</strong><span data-i18n="home.pain2Title">登入成本太高</span></span></div>
       </div>
+      <figure class="about-hero-visual"><img src="assets/images/hero.jpg" width="1672" height="941" alt="筆電與手機透過光線交換文字、網址與檔案的示意圖" data-i18n-alt="home.heroAlt"></figure>
     </section>
-    <section class="privacy-note" aria-label="使用提醒"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 2.8 8.1 7 10 4.2-1.9 7-5.5 7-10V6zM9 12l2 2 4-4"/></svg><p><strong>短效分享，不等於機密傳輸。</strong>請勿輸入或上傳敏感、機密或含個人資料的內容；只開啟可信來源提供的連結與檔案。</p></section>
+    <section class="content-section pain-section"><div class="section-heading"><p class="section-kicker" data-i18n="home.painKicker">為什麼需要 P120</p><h2 data-i18n="home.painTitle">只是傳一個網址，不該這麼麻煩</h2></div><div class="info-grid three"><article><span class="info-icon">01</span><h3 data-i18n="home.pain1Title">跨裝置不順手</h3><p data-i18n="home.pain1Text">桌機沒有相機，QR Code 不一定方便；複製長網址又容易輸入錯誤。</p></article><article><span class="info-icon">02</span><h3 data-i18n="home.pain2Title">登入成本太高</h3><p data-i18n="home.pain2Text">臨時傳遞少量文字或檔案，不值得先建立帳號、加入好友或安裝 App。</p></article><article><span class="info-icon">03</span><h3 data-i18n="home.pain3Title">需要短效而清楚</h3><p data-i18n="home.pain3Text">臨時內容不應長期留存；使用者也需要明確知道連線何時結束。</p></article></div></section>
+    <section class="content-section overview-band"><div><p class="section-kicker" data-i18n="home.overviewKicker">專案說明</p><h2 data-i18n="home.overviewTitle">給教室、會議與身邊兩部裝置的短效快遞</h2></div><p data-i18n="home.overviewText">P120 是免登入、一次連接兩部裝置的網頁工具。任一方都能共筆、提出檔案傳送、接受或拒絕，以及下載檔案。第一筆內容送出後，連線與共享資料保留 10 分鐘。</p></section>
+    <section class="content-section"><div class="section-heading"><p class="section-kicker" data-i18n="home.featuresKicker">主要功能</p><h2 data-i18n="home.featuresTitle">交換需要的內容，不交換不必要的身分資料</h2></div><div class="feature-card-grid"><article><span class="feature-dot"></span><h3 data-i18n="home.feature1Title">QR Code 與分享碼</h3><p data-i18n="home.feature1Text">手機可掃描；沒有相機的桌機可輸入六位數分享碼。</p></article><article><span class="feature-dot"></span><h3 data-i18n="home.feature2Title">即時共筆</h3><p data-i18n="home.feature2Text">雙方可同步文字與網址，適合快速交付連結或短訊息。</p></article><article><span class="feature-dot"></span><h3 data-i18n="home.feature3Title">確認後傳檔</h3><p data-i18n="home.feature3Text">接收方先接受，傳送方才開始上傳，減少不必要的儲存。</p></article><article><span class="feature-dot"></span><h3 data-i18n="home.feature4Title">雙向傳送與全部下載</h3><p data-i18n="home.feature4Text">兩部裝置都能提出檔案，並可逐一或全部下載。</p></article><article><span class="feature-dot"></span><h3 data-i18n="home.feature5Title">兩部裝置上限</h3><p data-i18n="home.feature5Text">每次共享只允許兩部裝置，避免分享碼被第三部裝置占用。</p></article><article><span class="feature-dot"></span><h3 data-i18n="home.feature6Title">10 分鐘自動到期</h3><p data-i18n="home.feature6Text">到期後清除分享碼、共筆、檔案清單與短效裝置憑證。</p></article></div></section>
+    <section class="content-section steps-section"><div class="section-heading"><p class="section-kicker" data-i18n="home.stepsKicker">操作步驟</p><h2 data-i18n="home.stepsTitle">三步完成共享</h2></div><ol class="steps-list"><li><span>1</span><div><h3 data-i18n="home.step1Title">發起共享</h3><p data-i18n="home.step1Text">在功能頁選擇「發起共享」，取得 QR Code 與六位數分享碼。</p></div></li><li><span>2</span><div><h3 data-i18n="home.step2Title">連接第二部裝置</h3><p data-i18n="home.step2Text">對方掃描 QR Code，或在桌機輸入分享碼加入。</p></div></li><li><span>3</span><div><h3 data-i18n="home.step3Title">共筆或傳送檔案</h3><p data-i18n="home.step3Text">雙方都能編輯共筆；檔案須由對方接受後才上傳。</p></div></li></ol></section>
+    <section class="content-section tech-section"><div><p class="section-kicker" data-i18n="home.techKicker">使用技術</p><h2 data-i18n="home.techTitle">簡單前端，受控後端</h2><p data-i18n="home.techText">前端使用 GitHub Pages、HTML、CSS 與 JavaScript；短效資料與私有檔案由 Supabase、PostgreSQL RPC、Edge Function 與 signed URL 處理。P120 不要求登入，亦不蒐集姓名或完整裝置資訊。</p></div><aside><strong data-i18n="transfer.privacyTitle">短效共享，不等於機密傳輸。</strong><p data-i18n="home.techNote">短效共享不等於機密傳輸。請勿輸入或上傳敏感、機密或含個人資料的內容。</p></aside></section>
+    <section class="final-cta"><div><h2 data-i18n="home.finalTitle">準備好交換這段路的第一份資料了嗎？</h2><p data-i18n="home.finalText">開啟功能頁，讓另一部裝置掃描或輸入分享碼。</p></div><a class="button primary large" href="transfer.html" data-lang-link data-i18n="home.finalCta">前往共享功能</a></section>
   </main>
-  <footer><span>慈濟大學｜經營管理學系｜<a href="https://tcubmdsbilab.github.io/P101/" target="_blank" rel="noopener noreferrer">好玩實驗室</a> · Web Version V1.3.0 · SBI-P-SDS v3.8</span><span>共享內容開始後保留 10 分鐘</span></footer>
-  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" crossorigin="anonymous"></script><script src="config.js?v=1.3.0"></script><script type="module" src="js/app.js?v=1.3.0"></script>
-  <script defer src="https://tcubmdsbilab.github.io/P101/analytics/v0.1/analytics.js" data-project="P120" data-endpoint="https://mfljkyvdadxlrbxlboce.supabase.co/functions/v1/P101-analytics-ingest"></script>
+  <footer><span><span data-i18n="brand.department">慈濟大學經營管理學系</span>｜<a href="https://tcubmdsbilab.github.io/P101/" target="_blank" rel="noopener noreferrer" data-i18n="brand.lab">好玩實驗室</a> · Web Version V1.4.0 · SBI-P-SDS v3.9</span><span data-i18n="footer.retention">共享內容開始後保留 10 分鐘</span></footer>
+  <script type="module" src="js/home.js?v=1.4.0"></script><script defer src="https://tcubmdsbilab.github.io/P101/analytics/v0.1/analytics.js" data-project="P120" data-endpoint="https://mfljkyvdadxlrbxlboce.supabase.co/functions/v1/P101-analytics-ingest"></script>
 </body>
 </html>
