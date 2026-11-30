@@ -1,0 +1,9 @@
+.status-dot.waiting{background:#d49b12;box-shadow:0 0 0 5px rgba(212,155,18,.14)}
+.peer-card{display:flex;align-items:center;gap:11px;text-align:left;margin:0 0 12px;padding:12px;border:1px solid var(--line);border-radius:13px;background:#fbfdff}
+.peer-card>div{display:grid;gap:2px}.peer-card small{color:var(--muted);line-height:1.35}.peer-card.connected{border-color:#a8ddca;background:#f0fbf7}
+.radar{width:16px;height:16px;min-width:16px;border-radius:50%;background:#d49b12;box-shadow:0 0 0 0 rgba(212,155,18,.4);animation:pulse 1.8s infinite}
+.peer-card.connected .radar{background:#22a06b;animation:none;box-shadow:0 0 0 5px rgba(34,160,107,.12)}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(212,155,18,0)}100%{box-shadow:0 0 0 0 rgba(212,155,18,0)}}
+.offer-card{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:10px 0 14px;padding:14px;border:1px solid #bfd7f5;border-radius:14px;background:#f2f7ff}
+.offer-card p{margin:4px 0 0;color:var(--muted);font-size:.82rem}.offer-actions{display:flex;gap:8px;flex-shrink:0}footer a{color:inherit;text-underline-offset:3px}
+@media(max-width:540px){.offer-card{align-items:flex-start;flex-direction:column}.offer-actions{width:100%}.offer-actions .button{flex:1}}

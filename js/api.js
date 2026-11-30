@@ -27,16 +27,19 @@ export class P120Api {
     return body?.data ?? body;
   }
 
-  createRoom(clientRequestId, managementToken) { return this.request("create-room", { clientRequestId, managementToken }); }
-  lookupRoom(roomCode) { return this.request("lookup-room", { roomCode }); }
-  syncRoom(roomCode, syncToken) { return this.request("sync-room", { roomCode, syncToken }); }
-  updateNote(roomCode, noteText, expectedRevision) { return this.request("update-note", { roomCode, noteText, expectedRevision }); }
-  prepareUpload(roomCode, files) {
-    return this.request("prepare-upload", { roomCode, files: files.map((file, index) => ({ sortOrder: index, name: file.name, type: file.type || "application/octet-stream", size: file.size })) });
+  createRoom(clientRequestId, deviceToken, deviceKind) { return this.request("create-room", { clientRequestId, deviceToken, deviceKind }); }
+  joinRoom(roomCode, deviceToken, deviceKind) { return this.request("join-room", { roomCode, deviceToken, deviceKind }); }
+  syncRoom(roomCode, deviceToken) { return this.request("sync-room", { roomCode, deviceToken }); }
+  updateNote(roomCode, deviceToken, noteText, expectedRevision) { return this.request("update-note", { roomCode, deviceToken, noteText, expectedRevision }); }
+  createOffer(roomCode, deviceToken, offerId, files) { return this.request("create-offer", { roomCode, deviceToken, offerId, files: this.fileManifest(files) }); }
+  respondOffer(roomCode, deviceToken, offerId, accept) { return this.request("respond-offer", { roomCode, deviceToken, offerId, accept }); }
+  prepareUpload(roomCode, deviceToken, offerId, files) {
+    return this.request("prepare-upload", { roomCode, deviceToken, offerId, files: this.fileManifest(files) });
   }
-  completeUpload(roomCode, uploadId) { return this.request("complete-upload", { roomCode, uploadId }); }
-  cancelUpload(roomCode, uploadId) { return this.request("cancel-upload", { roomCode, uploadId }); }
-  createDownloadUrl(roomCode, fileId) { return this.request("create-download-url", { roomCode, fileId }); }
+  completeUpload(roomCode, deviceToken, offerId, uploadId) { return this.request("complete-upload", { roomCode, deviceToken, offerId, uploadId }); }
+  cancelUpload(roomCode, deviceToken, offerId, uploadId) { return this.request("cancel-upload", { roomCode, deviceToken, offerId, uploadId }); }
+  createDownloadUrl(roomCode, deviceToken, fileId) { return this.request("create-download-url", { roomCode, deviceToken, fileId }); }
+  fileManifest(files) { return files.map((file, index) => ({ sortOrder: index, name: file.name, type: file.type || "application/octet-stream", size: file.size })); }
 
   uploadFile(path, file) {
     const encodedPath = [this.bucketName, ...String(path).split("/")].map(encodeURIComponent).join("/");

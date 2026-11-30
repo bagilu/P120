@@ -7,7 +7,7 @@ failed=0
 clean_sql="$(mktemp)"
 trap 'rm -f "$clean_sql"' EXIT
 
-find "$sql_dir" -type f -name '*.sql' -print0 | sort -z | xargs -0 sed 's/--.*$//' > "$clean_sql"
+find "$sql_dir" -type f -name '[0-9]*.sql' -print0 | sort -z | xargs -0 sed 's/--.*$//' > "$clean_sql"
 
 check_forbidden() {
   pattern="$1"
@@ -53,17 +53,17 @@ else
   echo 'PASS: Edge Function 資料庫交換經 P120 RPC'
 fi
 
-if grep -RqsE 'V1\.2\.0' "$project_dir/index.html" && grep -RqsE 'v=1\.2\.0' "$project_dir/index.html" "$project_dir/js/app.js"; then
-  echo 'PASS: Web Version 與 cache busting 為 V1.2.0'
+if grep -RqsE 'V1\.3\.0' "$project_dir/index.html" && grep -RqsE 'v=1\.3\.0' "$project_dir/index.html" "$project_dir/js/app.js"; then
+  echo 'PASS: Web Version 與 cache busting 為 V1.3.0'
 else
   echo 'FAIL: Web Version 或 cache busting 未同步'
   failed=1
 fi
 
-if grep -Fqs '慈濟大學｜經營管理學系｜好玩實驗室 · Web Version V1.2.0 · SBI-P-SDS v3.6' "$project_dir/index.html"; then
-  echo 'PASS: 頁尾機構、Web Version 與 SDS v3.6 順序正確'
+if grep -Fqs 'Web Version V1.3.0 · SBI-P-SDS v3.8' "$project_dir/index.html"; then
+  echo 'PASS: 頁尾機構、Web Version 與 SDS v3.8 順序正確'
 else
-  echo 'FAIL: 頁尾未依 SDS v3.6 標示'
+  echo 'FAIL: 頁尾未依 SDS v3.8 標示'
   failed=1
 fi
 
@@ -74,10 +74,17 @@ else
   failed=1
 fi
 
-if grep -Fqs 'url.searchParams.delete("code")' "$project_dir/js/workspace.js" && grep -Fqs '10 分鐘分享時間已到' "$project_dir/index.html"; then
+if grep -Fqs 'url.searchParams.delete("code")' "$project_dir/js/workspace.js" && grep -Fqs '10 分鐘共享連線已結束' "$project_dir/js/workspace.js"; then
   echo 'PASS: 到期會清除房號並顯示明確說明'
 else
   echo 'FAIL: 到期清除或說明不完整'
+  failed=1
+fi
+
+if [ "$(grep -Fc 'data-project="P120"' "$project_dir/index.html")" -eq 1 ] && grep -Fqs 'P101-analytics-ingest' "$project_dir/index.html"; then
+  echo 'PASS: P101 analytics 僅載入一次且設定正確'
+else
+  echo 'FAIL: P101 analytics 設定不完整或重複'
   failed=1
 fi
 

@@ -1,6 +1,6 @@
-P120 FileCourier V1.2.0 — Download All & Clear Expiry State
-Build date: 2026-11-06
+P120 FileCourier V1.3.0 — Two-Device Accept-Before-Send
+Build date: 2026-11-30
 Baseline: GitHub Pages + Supabase Database + private Storage + Edge Function
-Feature: create-first shared workspace with QR Code, six-digit share code, collaborative note, bidirectional file sharing, and download all.
-Fix: expired rooms clear local content and URL state, then return both parties to a clear expiry notice on the landing page.
-Standard: SBI-P-SDS v3.6
+Feature: two-device pairing, explicit accept/reject before upload, collaborative note, bidirectional transfer, and download all.
+Privacy: generic device class only; no user name, model, or full user-agent is stored.
+Standard: SBI-P-SDS v3.8

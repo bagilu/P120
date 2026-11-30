@@ -22,3 +22,10 @@ SET public = false,
     file_size_limit = 52428800,
     allowed_mime_types = NULL
 WHERE id = 'p120-temp-files';
+
+-- V1.3.0：雙裝置與檔案接受流程。
+REVOKE ALL PRIVILEGES ON TABLE public."TblP120Participant", public."TblP120Offer" FROM PUBLIC, anon, authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public."TblP120Participant", public."TblP120Offer" TO service_role;
+
+REVOKE ALL PRIVILEGES ON FUNCTION public."P120CreateTwoDeviceRoom"(uuid,text,text,text),public."P120JoinTwoDeviceRoom"(text,text,text),public."P120SyncTwoDeviceRoom"(text,text),public."P120UpdateNoteV13"(text,text,text,bigint),public."P120CreateOffer"(text,text,uuid,jsonb,bigint),public."P120RespondOffer"(text,text,uuid,boolean),public."P120PrepareOfferUpload"(text,text,uuid,uuid,jsonb),public."P120CompleteOfferUpload"(text,text,uuid,uuid,jsonb),public."P120CancelOfferUpload"(text,text,uuid,uuid),public."P120GetDownloadFileV13"(text,text,uuid) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public."P120CreateTwoDeviceRoom"(uuid,text,text,text),public."P120JoinTwoDeviceRoom"(text,text,text),public."P120SyncTwoDeviceRoom"(text,text),public."P120UpdateNoteV13"(text,text,text,bigint),public."P120CreateOffer"(text,text,uuid,jsonb,bigint),public."P120RespondOffer"(text,text,uuid,boolean),public."P120PrepareOfferUpload"(text,text,uuid,uuid,jsonb),public."P120CompleteOfferUpload"(text,text,uuid,uuid,jsonb),public."P120CancelOfferUpload"(text,text,uuid,uuid),public."P120GetDownloadFileV13"(text,text,uuid) TO service_role;

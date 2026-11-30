@@ -76,3 +76,29 @@ SELECT 'authenticated cannot execute V1.1 room RPC' AS "CheckItem",
 
 SELECT 'service_role can execute V1.1 room RPC' AS "CheckItem",
        has_function_privilege('service_role','public."P120GetRoom"(text)','EXECUTE') AS "Passed";
+
+SELECT 'V1.3 participant and offer tables exist' AS "CheckItem",
+       to_regclass('public."TblP120Participant"') IS NOT NULL
+       AND to_regclass('public."TblP120Offer"') IS NOT NULL AS "Passed";
+
+SELECT c.relname AS "TableName", c.relrowsecurity AS "RlsEnabled", c.relforcerowsecurity AS "RlsForced"
+FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
+WHERE n.nspname='public' AND c.relname IN ('TblP120Participant','TblP120Offer') ORDER BY c.relname;
+
+SELECT 'anon/authenticated cannot read V1.3 tables' AS "CheckItem",
+       NOT has_table_privilege('anon','public."TblP120Participant"','SELECT')
+       AND NOT has_table_privilege('authenticated','public."TblP120Participant"','SELECT')
+       AND NOT has_table_privilege('anon','public."TblP120Offer"','SELECT')
+       AND NOT has_table_privilege('authenticated','public."TblP120Offer"','SELECT') AS "Passed";
+
+SELECT 'V1.3 RPC set exists' AS "CheckItem",
+       to_regprocedure('public."P120CreateTwoDeviceRoom"(uuid,text,text,text)') IS NOT NULL
+       AND to_regprocedure('public."P120JoinTwoDeviceRoom"(text,text,text)') IS NOT NULL
+       AND to_regprocedure('public."P120SyncTwoDeviceRoom"(text,text)') IS NOT NULL
+       AND to_regprocedure('public."P120CreateOffer"(text,text,uuid,jsonb,bigint)') IS NOT NULL
+       AND to_regprocedure('public."P120RespondOffer"(text,text,uuid,boolean)') IS NOT NULL AS "Passed";
+
+SELECT 'anon denied V1.3 RPC; service_role allowed' AS "CheckItem",
+       NOT has_function_privilege('anon','public."P120SyncTwoDeviceRoom"(text,text)','EXECUTE')
+       AND NOT has_function_privilege('authenticated','public."P120SyncTwoDeviceRoom"(text,text)','EXECUTE')
+       AND has_function_privilege('service_role','public."P120SyncTwoDeviceRoom"(text,text)','EXECUTE') AS "Passed";
