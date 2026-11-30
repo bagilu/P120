@@ -117,8 +117,9 @@ RETURNS jsonb LANGUAGE plpgsql SECURITY INVOKER SET search_path=public,pg_temp A
 DECLARE v public."TblP120Transfer"%ROWTYPE; sender uuid; recipient uuid; v_now timestamptz:=clock_timestamp();
 BEGIN
   IF p_offer_id IS NULL OR jsonb_typeof(p_manifest)<>'array' OR jsonb_array_length(p_manifest) NOT BETWEEN 1 AND 20 OR p_total_bytes NOT BETWEEN 0 AND 104857600 THEN RAISE EXCEPTION 'P120_BAD_REQUEST'; END IF;
-  SELECT t,p."ParticipantID" INTO v,sender FROM public."TblP120Transfer" t JOIN public."TblP120Participant" p ON p."TransferID"=t."TransferID" AND p."DeviceTokenHash"=p_token_hash WHERE t."RoomCode"=p_room_code FOR UPDATE OF t;
+  SELECT t.* INTO v FROM public."TblP120Transfer" t JOIN public."TblP120Participant" p ON p."TransferID"=t."TransferID" AND p."DeviceTokenHash"=p_token_hash WHERE t."RoomCode"=p_room_code FOR UPDATE OF t;
   IF NOT FOUND THEN RAISE EXCEPTION 'P120_INVALID_TOKEN'; END IF;
+  SELECT "ParticipantID" INTO sender FROM public."TblP120Participant" WHERE "TransferID"=v."TransferID" AND "DeviceTokenHash"=p_token_hash;
   IF (v."Status"='waiting' AND v."UploadDeadlineAt"<=v_now) OR (v."Status"='ready' AND v."ExpiresAt"<=v_now) THEN RAISE EXCEPTION 'P120_ROOM_EXPIRED'; END IF;
   SELECT "ParticipantID" INTO recipient FROM public."TblP120Participant" WHERE "TransferID"=v."TransferID" AND "ParticipantID"<>sender;
   IF NOT FOUND THEN RAISE EXCEPTION 'P120_PEER_REQUIRED'; END IF;
@@ -144,8 +145,9 @@ CREATE OR REPLACE FUNCTION public."P120PrepareOfferUpload"(p_room_code text,p_to
 RETURNS jsonb LANGUAGE plpgsql SECURITY INVOKER SET search_path=public,pg_temp AS $$
 DECLARE v public."TblP120Transfer"%ROWTYPE; v_offer public."TblP120Offer"%ROWTYPE; sender uuid; item jsonb; v_start int; v_bytes bigint:=0; v_existing bigint;
 BEGIN
-  SELECT t,p."ParticipantID" INTO v,sender FROM public."TblP120Transfer" t JOIN public."TblP120Participant" p ON p."TransferID"=t."TransferID" AND p."DeviceTokenHash"=p_token_hash WHERE t."RoomCode"=p_room_code FOR UPDATE OF t;
+  SELECT t.* INTO v FROM public."TblP120Transfer" t JOIN public."TblP120Participant" p ON p."TransferID"=t."TransferID" AND p."DeviceTokenHash"=p_token_hash WHERE t."RoomCode"=p_room_code FOR UPDATE OF t;
   IF NOT FOUND THEN RAISE EXCEPTION 'P120_INVALID_TOKEN'; END IF;
+  SELECT "ParticipantID" INTO sender FROM public."TblP120Participant" WHERE "TransferID"=v."TransferID" AND "DeviceTokenHash"=p_token_hash;
   IF v."Status"<>'ready' OR v."ExpiresAt"<=now() THEN RAISE EXCEPTION 'P120_ROOM_EXPIRED'; END IF;
   SELECT * INTO v_offer FROM public."TblP120Offer" WHERE "OfferID"=p_offer_id AND "SenderParticipantID"=sender FOR UPDATE;
   IF NOT FOUND OR v_offer."Status"<>'accepted' OR jsonb_array_length(p_files)<>jsonb_array_length(v_offer."Manifest") THEN RAISE EXCEPTION 'P120_OFFER_STATE'; END IF;
