@@ -1,6 +1,6 @@
-P120 FileCourier V1.4.0 — Trilingual Overview Edition
+P120 FileCourier V1.4.1 — Trilingual Overview Return Fix
 Build date: 2026-12-01
 Baseline: GitHub Pages + Supabase Database + private Storage + Edge Function
-Feature: Traditional Chinese, English, and Japanese; an explanatory homepage; two-device pairing; explicit accept/reject before upload; collaborative note; bidirectional transfer; and download all.
+Feature: Traditional Chinese, English, and Japanese; an explanatory homepage; a language-preserving return path; two-device pairing; explicit accept/reject before upload; collaborative note; bidirectional transfer; and download all.
 Privacy: generic device class only; no user name, model, or full user-agent is stored.
 Standard: SBI-P-SDS v3.9

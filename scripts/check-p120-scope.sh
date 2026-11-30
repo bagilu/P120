@@ -53,14 +53,14 @@ else
   echo 'PASS: Edge Function 資料庫交換經 P120 RPC'
 fi
 
-if grep -RqsE 'V1\.4\.0' "$project_dir/index.html" "$project_dir/transfer.html" && grep -RqsE 'v=1\.4\.0' "$project_dir/index.html" "$project_dir/transfer.html" "$project_dir/js/app.js"; then
-  echo 'PASS: Web Version 與 cache busting 為 V1.4.0'
+if grep -RqsE 'V1\.4\.1' "$project_dir/index.html" "$project_dir/transfer.html" && grep -RqsE 'v=1\.4\.1' "$project_dir/index.html" "$project_dir/transfer.html" "$project_dir/js/app.js"; then
+  echo 'PASS: Web Version 與 cache busting 為 V1.4.1'
 else
   echo 'FAIL: Web Version 或 cache busting 未同步'
   failed=1
 fi
 
-if grep -Fqs 'Web Version V1.4.0 · SBI-P-SDS v3.9' "$project_dir/index.html" && grep -Fqs 'Web Version V1.4.0 · SBI-P-SDS v3.9' "$project_dir/transfer.html"; then
+if grep -Fqs 'Web Version V1.4.1 · SBI-P-SDS v3.9' "$project_dir/index.html" && grep -Fqs 'Web Version V1.4.1 · SBI-P-SDS v3.9' "$project_dir/transfer.html"; then
   echo 'PASS: 頁尾機構、Web Version 與 SDS v3.9 順序正確'
 else
   echo 'FAIL: 頁尾未依 SDS v3.9 標示'

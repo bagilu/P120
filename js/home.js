@@ -1,4 +1,4 @@
-import { initI18n, languageUrl } from "./i18n.js?v=1.4.0";
+import { initI18n, languageUrl } from "./i18n.js?v=1.4.1";
 initI18n();
 const params = new URLSearchParams(location.search);
 const code = String(params.get("code") || "").replace(/\D/g, "").slice(0, 6);

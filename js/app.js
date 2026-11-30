@@ -1,7 +1,7 @@
-import { P120Api } from "./api.js?v=1.4.0";
-import { Workspace } from "./workspace.js?v=1.4.0";
-import { normalizeRoomCode } from "./utils.js?v=1.4.0";
-import { initI18n, t } from "./i18n.js?v=1.4.0";
+import { P120Api } from "./api.js?v=1.4.1";
+import { Workspace } from "./workspace.js?v=1.4.1";
+import { normalizeRoomCode } from "./utils.js?v=1.4.1";
+import { initI18n, t } from "./i18n.js?v=1.4.1";
 
 function validateConfig(config) {
   if (!config) return t("config.missing");
