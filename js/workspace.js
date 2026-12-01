@@ -1,5 +1,5 @@
-import { LIMITS, copyText, createManagementToken, fileExtension, formatBytes, formatRoomCode, makeShareUrl, normalizeRoomCode, renderQrCode, showToast, singleSafeUrl } from "./utils.js?v=1.4.1";
-import { languageUrl, localizedError, t } from "./i18n.js?v=1.4.1";
+import { LIMITS, copyText, createManagementToken, fileExtension, formatBytes, formatRoomCode, makeShareUrl, normalizeRoomCode, renderQrCode, showToast, singleSafeUrl } from "./utils.js?v=1.4.2";
+import { languageUrl, localizedError, t } from "./i18n.js?v=1.4.2";
 export class Workspace {
   constructor(api){
     this.api=api;this.room=null;this.deviceToken=null;this.deviceKind=this.detectDeviceKind();this.files=[];this.pendingOffer=null;this.uploading=false;this.noteDirty=false;this.noteSaving=false;this.noteConflictData=null;this.pollTimer=null;this.countdownTimer=null;this.saveTimer=null;this.refreshing=false;this.syncWarningShown=false;

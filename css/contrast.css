@@ -1,0 +1,50 @@
+:root {
+  --muted: #52687d;
+}
+
+footer {
+  color: #52687d;
+}
+
+.about-hero {
+  color: var(--navy);
+}
+
+.about-hero-copy h1 {
+  color: var(--navy);
+}
+
+.about-hero .eyebrow {
+  color: #00677d;
+}
+
+.about-hero .hero-lead {
+  color: #31536f;
+}
+
+.about-hero .language-switcher {
+  border-color: #b7c8d8;
+  background: rgba(11, 42, 74, 0.04);
+}
+
+.about-hero .language-switcher button {
+  color: #274c6d;
+}
+
+.about-hero .language-switcher button[aria-pressed="true"] {
+  color: #fff;
+  background: var(--navy);
+}
+
+.about-hero .language-switcher button:focus-visible {
+  outline: 3px solid rgba(18, 104, 223, 0.28);
+  outline-offset: 2px;
+}
+
+.about-hero .hero-facts strong {
+  color: #00677d;
+}
+
+.about-hero .hero-facts span span {
+  color: #3f607b;
+}

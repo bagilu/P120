@@ -1,4 +1,4 @@
-P120 FileCourier V1.4.1 — Trilingual Overview Return Fix
+P120 FileCourier V1.4.2 — Readability and Contrast Fix
 Build date: 2026-12-01
 Baseline: GitHub Pages + Supabase Database + private Storage + Edge Function
 Feature: Traditional Chinese, English, and Japanese; an explanatory homepage; a language-preserving return path; two-device pairing; explicit accept/reject before upload; collaborative note; bidirectional transfer; and download all.
